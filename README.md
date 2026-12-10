@@ -1,73 +1,27 @@
-## Plasma Login
+## Dless-PLM
 
-Plasma Login provides a display manager for KDE Plasma, forked from [SDDM](https://github.com/sddm/sddm) and with an new frontend providing a greeter, wallpaper plugin integration and System Settings module (KCM).
+Dless-PLM is a fork of [Plasma Login Manager](https://github.com/KDE/plasma-login-manager), which in turn is a fork of [SDDM](https://github.com/sddm/sddm). The main issue with PLM is its exclusivity with Systemd, and no support for other init systems. Thus this project will focus on adding support, rather than stripping away Systemd completely.
 
 ## Systemd
 
-Systemd is a hard requirement for future plans, see 
-https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
+TODO: Add other init systems support.
 
-### What we want
+### Motivation
 
- - Great out-of-box experience in multi-monitor and high DPI and HDR
- - Keyboard layout switching
- - Virtual keyboards
- - Easy Chinese/Japanese/Korean/Vietnamese (CJK) input
- - Screen readers for blind people (which then means volume control)
- - Remote (VNC/RDP) support from startup
- - Deeper Plasma integration including:
-    - Display and keyboard brightness control
-    - Full power management
-    - Pairing trusted bluetooth devices
-    - Login to known Wi-Fi for remote LDAP
+The main motivation for this fork is, almost entirely, is for it to run on distros that do not use Systemd. For example, I use Gentoo with OpenRC. This poses as an issue, as I personally dislike other display managers, or starting sessions myself from the terminal. I fell in love with PLM ever since it got implemented into CachyOS, the distro I mainly use for gaming.
+
+The second trigger was my deep uncontrollable anguish at being forced to use C++ in anything. Don't get me wrong, C++ is objectively a good language, I just do not like reading it, developing software with it, or managing source code written in it. In the process of learning Rust, I took multiple challenges in writing software entirely on my own (LLM intervention pending, when I get lost on what to do). Thus, PLM will be rewritten in everyone's favorite language. 
 
 ### Getting started
 
-To try Plasma Login, you can build both repositories and install them on your system.
+Absolutely, unequivocally, and extremely unlikely that this project will reach stability within the next year. I doubt 'rust rewrite' and 'systemd-less' would entice support for this little fork. Help is appreciated, as long as it is not LLM text-block slop. I will genuinely not even care to read your commits if I see a wall of text.
 
-> [!caution]
-> It is not recommended to run the git latest this on your system — you should use a virtual machine instead. Installing this on real hardware will leave behind files not trivially uninstallable and could leave your system in a non-functional state.
-
-You will need to:
-
-- On Arch Linux, install `base-devel`, `git`, `cmake` and `extra-cmake-modules`
-- Clone, build and install:
-
-```bash
-git clone https://invent.kde.org/plasma/plasma-login-manager.git
-cmake -S plasma-login-manager -B plasma-login-manager/build && sudo make install -C plasma-login-manager/build
-```
-
-- Trigger the system user to be created:
-
-```bash
-sudo systemd-sysusers
-```
-
-- Disable SDDM and enable Plasma Login:
-
-```bash
-sudo systemctl disable sddm
-sudo systemctl enable plasmalogin
-```
-
-- …and finally reboot.
-
-### Configuration
-
-The Plasma Login frontend is configured by users through `/etc/plasmalogin.conf`, which overrides distro-provided defaults at `/usr/lib/plasmalogin/defaults.conf`. In managed scenarios, the latter file can be modified to set a default wallpaper or login session, with the settings module disabled via Kiosk.
+### TODO: Configuration
 
 ### Testing the greeter
 
-During development you can preview the greeter directly in your normal session —
-no display manager or reboot required — by running it in test mode:
+TODO: Docker???
 
-```bash
-plasma-login-greeter --test
-```
+### Uh???
 
-> [!note] Test mode behaviour
-> The real authentication backend is replaced by a mock, so no connection to the
-> daemon is made and no real login happens. Typing the password `mypassword` for
-> any user simulates a successful login, after which the greeter quits; any
-> other password simulates a failed one.
+Am I unique yet? Look everyone! I am rewriting existing software in Rust!
